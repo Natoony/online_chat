@@ -1,0 +1,8 @@
+node_modules/
+.impeccable/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.secret

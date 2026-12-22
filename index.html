@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#f4f7fb">
+    <title>Online Chat</title>
+    <link rel="stylesheet" href="/app.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <a class="brand" href="/" aria-label="Online Chat home">
+          <span class="brand-mark" aria-hidden="true">OC</span>
+          <span>
+            <strong>Online Chat</strong>
+            <span class="brand-caption">A room for everyone here</span>
+          </span>
+        </a>
+        <div class="connection" id="connection" data-state="connecting">
+          <span class="connection-dot" aria-hidden="true"></span>
+          <span id="connection-label" role="status" aria-live="polite">Connecting…</span>
+          <span class="retry-countdown" id="retry-countdown" aria-live="off"></span>
+          <button class="retry-button" id="retry-button" type="button" hidden>Retry now</button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <aside class="people-panel" aria-labelledby="people-heading">
+          <div class="panel-heading">
+            <h2 id="people-heading">People here</h2>
+            <span class="people-count" id="player-count">0</span>
+          </div>
+          <ul class="people-list" id="players" aria-label="Connected people"></ul>
+          <p class="people-note" id="people-note">Messages are shared with everyone in this room.</p>
+          <p class="sr-only" id="people-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+        </aside>
+
+        <section class="chat-panel" aria-labelledby="chat-heading">
+          <div class="chat-heading">
+            <div>
+              <h1 id="chat-heading">Room chat</h1>
+              <p>Keep it friendly. Say hello.</p>
+            </div>
+            <span class="room-label"><span aria-hidden="true">#</span> general</span>
+          </div>
+
+          <ol class="messages" id="chat-messages" aria-label="Chat messages" aria-live="polite" aria-relevant="additions">
+            <li class="empty-state" id="empty-state">
+              <span class="empty-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </span>
+              <strong>You're here first.</strong>
+              <span>Send a message to get the conversation started.</span>
+            </li>
+          </ol>
+
+          <form class="composer" id="chat-form">
+            <label class="sr-only" for="chat-input">Write a message</label>
+            <input id="chat-input" name="message" type="text" maxlength="500" placeholder="Write a message…" autocomplete="off" disabled>
+            <span class="character-count" id="character-count" aria-live="polite">0 / 500</span>
+            <button class="send-button" id="send-button" type="submit" disabled>
+              <span>Send</span>
+              <span class="send-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </span>
+            </button>
+          </form>
+          <p class="composer-hint" id="composer-hint" role="status" aria-live="polite">Press Enter to send</p>
+        </section>
+      </div>
+      <footer class="app-footer">Messages are temporary and disappear when everyone leaves.</footer>
+    </main>
+  </body>
+</html>
